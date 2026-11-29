@@ -44,6 +44,17 @@ const REQUIRED_ANTINET_TREE_MODEL_METHODS = [
   "validateAntinetStore",
 ];
 
+const FRAMEWORK_GROUPS = [
+  { id: "soul", label: "生魂重塑" },
+  { id: "summit", label: "冲击世界之巅" },
+  { id: "reflection", label: "每日反思，时间记录" },
+  { id: "rules", label: "系统规则，铁桶合围" },
+];
+const FRAMEWORK_CHOICES = [{ id: "antinet", label: "Antinet 框架" }, ...FRAMEWORK_GROUPS];
+function groupForSurface(surface) {
+  return FRAMEWORK_GROUPS.find(({ id }) => surface === id || surface === id + "-meanings");
+}
+
 const DEFAULT_SETTINGS = {
   autoOpenOnLoad: false,
 };
@@ -83,12 +94,25 @@ class SuperMemoConceptDisplayView extends ItemView {
     super(leaf);
     this.plugin = plugin;
     this.renderSeq = 0;
-    this.engineSession = null;
+    this.sessions = new Map();
+    this.selectedFramework = "antinet";
+    this.openSurface = null;
+    this.surface = null;
   }
 
   getViewType() { return VIEW_TYPE_SUPERMEMO_CONCEPT_DISPLAY; }
   getDisplayText() { return "SuperMemo Concept Display"; }
   getIcon() { return "network"; }
+
+  getState() { return this.surface ? { surface: this.surface } : {}; }
+  async setState(value, result) {
+    const surface = value?.surface;
+    if (["tree", "capsules", "antinet", "meanings", "overview"].includes(surface) || groupForSurface(surface)) {
+      this.surface = surface;
+      if (this.openSurface) await this.openSurface(surface);
+    }
+    await super.setState(value, result);
+  }
 
   async onOpen() {
     this.contentEl.addClass("supermemo-concept-display-host");
@@ -96,43 +120,91 @@ class SuperMemoConceptDisplayView extends ItemView {
   }
 
   async onClose() {
+    ++this.renderSeq;
     this.cleanupEngine();
     this.contentEl.empty();
   }
 
   cleanupEngine() {
-    if (this.engineSession && typeof this.engineSession.cleanup === "function") {
-      try { this.engineSession.cleanup(); } catch (error) { console.warn("[SuperMemo Concept Display][cleanup-fail]", error); }
-    }
-    this.engineSession = null;
+    this.openSurface = null;
+    for (const entry of this.sessions.values()) entry.session?.cleanup();
+    this.sessions.clear();
   }
 
   async render() {
     const seq = ++this.renderSeq;
     this.cleanupEngine();
     this.contentEl.empty();
-    const root = this.contentEl.createDiv({ cls: "supermemo-concept-display-root" });
-    root.dataset.supermemoConceptDisplayPluginHost = "1";
     try {
-      const { conceptTreeModel, runEngine } = await this.plugin.loadRuntimeModules();
-      const session = await runEngine({
-        app: this.app,
-        container: root,
-        sourceLeaf: this.leaf,
-        settings: this.plugin.settings,
-        conceptTreeModel,
-        antinetTreeModel: this.plugin.antinetTreeModel,
-        setIcon,
-      });
-      if (seq !== this.renderSeq) {
-        if (session && typeof session.cleanup === "function") session.cleanup();
-        return;
+      const { conceptTreeModel, runEngine, groupStores } = await this.plugin.loadRuntimeModules();
+      if (seq !== this.renderSeq) return;
+      let navigation = 0;
+      const ensureSession = async (framework) => {
+        const group = framework?.id ?? "original";
+        let entry = this.sessions.get(group);
+        if (!entry) {
+          const root = this.contentEl.createDiv({ cls: "supermemo-concept-display-root" });
+          root.hidden = true;
+          root.dataset.supermemoConceptDisplayPluginHost = "1";
+          entry = { root };
+          this.sessions.set(group, entry);
+          entry.ready = runEngine({
+            app: this.app, container: root, sourceLeaf: this.leaf, settings: this.plugin.settings,
+            conceptTreeModel, antinetTreeModel: this.plugin.antinetTreeModel, setIcon,
+            framework, frameworkChoices: FRAMEWORK_CHOICES,
+            overviewGroups: () => FRAMEWORK_CHOICES.map(({ id, label }) => {
+              const owner = this.sessions.get(id === "antinet" ? "original" : id)?.session;
+              return { id, label, entries: owner?.meaningEntries() ?? [], error: owner?.meaningError() };
+            }),
+            openMount: (id, nodeId, relationId) => select(id, { nodeId, relationId }).catch(error => new obsidian.Notice(error.message)),
+            selectedFramework: () => this.selectedFramework, groupStorage: groupStores.get(group),
+            navigate: (target) => select(target).catch(error => new obsidian.Notice(error.message)),
+            noteSurface: (target) => {
+              if (!root.hidden && this.surface !== target) {
+                this.surface = target;
+                this.app.workspace.requestSaveLayout?.();
+              }
+            },
+          }).then(session => {
+            if (seq !== this.renderSeq) session.cleanup();
+            else entry.session = session;
+          }).catch(error => {
+            if (seq === this.renderSeq) this.sessions.delete(group);
+            root.remove();
+            throw error;
+          });
+        }
+        await entry.ready;
+        return entry;
+      };
+      const select = async (surface, mount) => {
+        const ticket = ++navigation;
+        const entry = await ensureSession(groupForSurface(surface));
+        if (surface === "overview") {
+          for (const framework of FRAMEWORK_GROUPS) {
+            if (seq !== this.renderSeq || ticket !== navigation) return;
+            if (groupStores.get(framework.id).exists()) await ensureSession(framework);
+          }
+        }
+        if (seq !== this.renderSeq || ticket !== navigation) return;
+        if (surface === "antinet" || surface === "meanings") this.selectedFramework = "antinet";
+        else if (entry !== this.sessions.get("original")) this.selectedFramework = groupForSurface(surface).id;
+        for (const other of this.sessions.values()) other.root.hidden = other !== entry;
+        entry.session.showSurface(surface);
+        if (mount) entry.session.openMount(mount.nodeId, mount.relationId);
+      };
+      this.openSurface = select;
+      await select(this.surface);
+      if (seq !== this.renderSeq) return;
+      // Register sources for saved trees even when the workspace opens on another tab.
+      await ensureSession();
+      for (const framework of FRAMEWORK_GROUPS) {
+        if (seq !== this.renderSeq) return;
+        if (groupStores.get(framework.id).exists()) await ensureSession(framework);
       }
-      this.engineSession = session || null;
     } catch (error) {
       console.error("[SuperMemo Concept Display][render-fail]", error);
-      root.empty();
-      root.createDiv({ cls: "supermemo-concept-display-error", text: String(error?.stack || error?.message || error) });
+      if (seq === this.renderSeq) this.contentEl.createDiv({ cls: "supermemo-concept-display-error", text: String(error?.message || error) });
     }
   }
 }
@@ -247,9 +319,10 @@ module.exports = class SuperMemoConceptDisplayPlugin extends Plugin {
     const conceptTreeModel = await this.loadConceptTreeModel();
     this.antinetTreeModel = await this.loadAntinetTreeModel();
     const storageModule = await this.loadVaultStorageModule();
-    const storage = storageModule.createStorage({basePath:this.app.vault.adapter.getBasePath(), pluginDir:this.getPluginDataDir()});
-    const runEngine = await this.loadEngineRunner(storage);
-    return { conceptTreeModel, antinetTreeModel: this.antinetTreeModel, runEngine };
+    const location = { basePath: this.app.vault.adapter.getBasePath(), pluginDir: this.getPluginDataDir() };
+    const runEngine = await this.loadEngineRunner(storageModule.createStorage(location));
+    const groupStores = new Map(FRAMEWORK_GROUPS.map(({ id }) => [id, storageModule.createGroupStorage(location, id)]));
+    return { conceptTreeModel, antinetTreeModel: this.antinetTreeModel, runEngine, groupStores };
   }
 
   async loadAntinetTreeModel() {
@@ -294,7 +367,7 @@ module.exports = class SuperMemoConceptDisplayPlugin extends Plugin {
   }
 
   async loadVaultStorageModule() {
-    const code = await this.app.vault.adapter.read(`${this.getPluginDataDir()}/vault-concept-storage.sm-dl047.cjs`);
+    const code = await this.app.vault.adapter.read(`${this.getPluginDataDir()}/vault-concept-storage.sm-dl0411.cjs`);
     const module = {exports:{}};
     new Function("module", "exports", "require", code)(module, module.exports, require);
     if (typeof module.exports.createStorage !== "function") throw new Error("独立存储模块不可用");
@@ -304,8 +377,8 @@ module.exports = class SuperMemoConceptDisplayPlugin extends Plugin {
   async loadEngineRunner(storage) {
     if (!storage || typeof storage.getItem !== "function") throw new Error("当前库独立存储尚未就绪");
     const candidatePaths = [
-      `${this.getPluginDataDir()}/supermemo-concept-display-engine.sm-dl047.js`,
-      `.obsidian/plugins/${this.manifest.id}/supermemo-concept-display-engine.sm-dl047.js`,
+      `${this.getPluginDataDir()}/supermemo-concept-display-engine.sm-dl0417.js`,
+      `.obsidian/plugins/${this.manifest.id}/supermemo-concept-display-engine.sm-dl0417.js`,
     ];
     let code = "";
     let loadedPath = "";
@@ -319,11 +392,11 @@ module.exports = class SuperMemoConceptDisplayPlugin extends Plugin {
         console.warn("[SuperMemo Concept Display][engine-load-candidate-fail]", { path: candidatePath, message: error?.message || String(error) });
       }
     }
-    if (!code) throw new Error(`Cannot load supermemo-concept-display-engine.sm-dl047.js from: ${candidatePaths.join(", ")}`);
+    if (!code) throw new Error(`Cannot load supermemo-concept-display-engine.sm-dl0417.js from: ${candidatePaths.join(", ")}`);
     const module = { exports: {} };
     const factory = new Function("module", "exports", "require", "localStorage", `${code}\n;return module.exports;`);
     const runner = factory(module, module.exports, require, storage);
-    if (typeof runner !== "function") throw new Error(`supermemo-concept-display-engine.sm-dl047.js did not export a runner: ${loadedPath}`);
+    if (typeof runner !== "function") throw new Error(`supermemo-concept-display-engine.sm-dl0417.js did not export a runner: ${loadedPath}`);
     console.info("[SuperMemo Concept Display][engine-load]", { status: "OK", path: loadedPath, chars: code.length });
     return runner;
   }

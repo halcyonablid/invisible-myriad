@@ -19,8 +19,8 @@
     },
     {
       "path": "CURRENT_BASELINE.md",
-      "bytes": 6820,
-      "sha256": "b7e6750f1c069b8a3808dedebe670a89c3519781ec6dfb6a796a8bd5ea0c9bae",
+      "bytes": 6998,
+      "sha256": "cdc956e0343e8fccbeabe66441390ed39e76a99ab2d6eb130f665041bb435cef",
       "source_kind": "release-entry-and-evidence"
     },
     {
@@ -718,6 +718,6 @@
       "sha256": "7c228a96e8dd332e0570c79f464e3c5df032adf553729c68d673313f6873e65f"
     }
   ],
-  "updated_at": "2026-11-26T15:32:43.551000+08:00",
+  "updated_at": "2026-11-30T00:16:31.822479+08:00",
   "release_note": "PEO_AUTONOMY.md"
 }

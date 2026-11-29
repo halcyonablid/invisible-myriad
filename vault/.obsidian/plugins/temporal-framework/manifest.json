@@ -1,9 +1,9 @@
 {
   "id": "temporal-framework",
   "name": "时间框架",
-  "version": "0.4.0",
+  "version": "0.5.5",
   "minAppVersion": "1.6.0",
-  "description": "以框架条目、上层级方向和可分解成果，自上而下设计时间部署。",
+  "description": "用框架树组织时间节点，挂载关键词和义胶囊，并用里程碑牌定位。",
   "author": "h0414",
   "isDesktopOnly": true
 }

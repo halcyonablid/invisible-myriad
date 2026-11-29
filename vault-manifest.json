@@ -1,7 +1,7 @@
 {
   "format": "obsidian-vault-backup-v1",
-  "count": 4367,
-  "bytes": 225219331,
+  "count": 4380,
+  "bytes": 228236030,
   "files": [
     {
       "path": ".gitignore",
@@ -20935,18 +20935,18 @@
     },
     {
       "path": ".obsidian/plugins/supermemo-concept-display/README.md",
-      "bytes": 8710,
-      "sha256": "2f6a6d4d555266e0251e1fce89cec6046ab71089cb33f840553bfd54bd30fc44"
+      "bytes": 10399,
+      "sha256": "f9e7dcf18bcfbe2c509bea68672185601a432629d8287ff03d35398f8ab6eefc"
     },
     {
       "path": ".obsidian/plugins/supermemo-concept-display/main.js",
-      "bytes": 14317,
-      "sha256": "bf885fb10bafe2b449a5c96a479f741c59b76a093e9b924551970a0cdb7a90a5"
+      "bytes": 18149,
+      "sha256": "98de58d4afe6d6190524d4bfefd15cf675ea1ac917d135036433904e03ae6002"
     },
     {
       "path": ".obsidian/plugins/supermemo-concept-display/manifest.json",
-      "bytes": 303,
-      "sha256": "5cf12157b600c4d3ec58036a5a485607ca3dd50cbca9e45aa2f034e527f27a72"
+      "bytes": 304,
+      "sha256": "5bd7c81a4a3fae9369a683807bb03e17c42ec54f11740cf5da25ba9c5efcf9b6"
     },
     {
       "path": ".obsidian/plugins/supermemo-concept-display/showcase-concept-initialized.json",
@@ -20960,8 +20960,8 @@
     },
     {
       "path": ".obsidian/plugins/supermemo-concept-display/styles.css",
-      "bytes": 35525,
-      "sha256": "fb2b92863ae2cb0bb9eb8143138718056f105f02d6d0604e1b62cfde5786493d"
+      "bytes": 39274,
+      "sha256": "4f4e624f3dea338eff90107ba481b9b9f01d7da15a143ea01d14e1962507d443"
     },
     {
       "path": ".obsidian/plugins/supermemo-concept-display/supermemo-antinet-tree-model.js",
@@ -20999,6 +20999,41 @@
       "sha256": "42a8c4290d2d43f2fd9542c8a6d488dcc11a10298f7790ec996026e5ba63c8d6"
     },
     {
+      "path": ".obsidian/plugins/supermemo-concept-display/supermemo-concept-display-engine.sm-dl0410.js",
+      "bytes": 323998,
+      "sha256": "c29131d4e4077f68897522fc758f335931f265b9ab8560176af744cc8c23ccfc"
+    },
+    {
+      "path": ".obsidian/plugins/supermemo-concept-display/supermemo-concept-display-engine.sm-dl0412.js",
+      "bytes": 312225,
+      "sha256": "fbd59cbe11a51b8a5d3209ea1299fc23dc10c102c578f31cb60324df866471ee"
+    },
+    {
+      "path": ".obsidian/plugins/supermemo-concept-display/supermemo-concept-display-engine.sm-dl0413.js",
+      "bytes": 313570,
+      "sha256": "d61a25509c932f1f85f6e6d5a9aa2ea4c9e2f8f8452f8aecce8cebbc8f00c705"
+    },
+    {
+      "path": ".obsidian/plugins/supermemo-concept-display/supermemo-concept-display-engine.sm-dl0414.js",
+      "bytes": 316193,
+      "sha256": "eea024fc22202a168bcb0e5948787c9c0a2fb557d800177b7bee769568dfc7e6"
+    },
+    {
+      "path": ".obsidian/plugins/supermemo-concept-display/supermemo-concept-display-engine.sm-dl0415.js",
+      "bytes": 316196,
+      "sha256": "93169b3bd624d620095655b54d4417ea7a7abb7bf93cc879a525ff65faf0cca1"
+    },
+    {
+      "path": ".obsidian/plugins/supermemo-concept-display/supermemo-concept-display-engine.sm-dl0416.js",
+      "bytes": 316978,
+      "sha256": "f83a2987e800e192478e42e4e20290257ddfedf23d1665813a482ba642aa225a"
+    },
+    {
+      "path": ".obsidian/plugins/supermemo-concept-display/supermemo-concept-display-engine.sm-dl0417.js",
+      "bytes": 324794,
+      "sha256": "3173b488e1b137f3f466581919047945808927dd0b8a89e2f68036fbecac206e"
+    },
+    {
       "path": ".obsidian/plugins/supermemo-concept-display/supermemo-concept-display-engine.sm-dl043.js",
       "bytes": 302610,
       "sha256": "e4195ebcef77ecdd998c12512aee24c9b35f37ab0868fa23ffa36f3aa3a06ba3"
@@ -21022,6 +21057,16 @@
       "path": ".obsidian/plugins/supermemo-concept-display/supermemo-concept-display-engine.sm-dl047.js",
       "bytes": 327621,
       "sha256": "7640fc708cebde84997428f53ce8bdddfd2865aecf7bed2109991e4e5423f38a"
+    },
+    {
+      "path": ".obsidian/plugins/supermemo-concept-display/supermemo-concept-display-engine.sm-dl048.js",
+      "bytes": 329534,
+      "sha256": "c8b8e0f3ff81d740030c2e5e8e4b0ffda3ebf4066afb5a15cb0896e5096ce60e"
+    },
+    {
+      "path": ".obsidian/plugins/supermemo-concept-display/supermemo-concept-display-engine.sm-dl049.js",
+      "bytes": 323199,
+      "sha256": "6e2b7fc95006a5fb2e886fd93a6406238e4ea4ae3003c5bfbbda297a1a9951dd"
     },
     {
       "path": ".obsidian/plugins/supermemo-concept-display/supermemo-concept-loader.test.js",
@@ -21084,6 +21129,16 @@
       "sha256": "f809cd1e167530ce67ccaf6efb50c985a058e1494496474b074a78f8cf46a4af"
     },
     {
+      "path": ".obsidian/plugins/supermemo-concept-display/vault-concept-storage.sm-dl0410.cjs",
+      "bytes": 8106,
+      "sha256": "74f0f72a5feb50284a8fdf05f3921368d67d1d1648d957d34fa133f015d94fc2"
+    },
+    {
+      "path": ".obsidian/plugins/supermemo-concept-display/vault-concept-storage.sm-dl0411.cjs",
+      "bytes": 8115,
+      "sha256": "cf96bf8516ec2f28bda6c0c4a1d1de6dc03d3bae77ece1bc710ee4646ec8bde7"
+    },
+    {
       "path": ".obsidian/plugins/supermemo-concept-display/vault-concept-storage.sm-dl043.cjs",
       "bytes": 6362,
       "sha256": "f809cd1e167530ce67ccaf6efb50c985a058e1494496474b074a78f8cf46a4af"
@@ -21109,14 +21164,24 @@
       "sha256": "f809cd1e167530ce67ccaf6efb50c985a058e1494496474b074a78f8cf46a4af"
     },
     {
+      "path": ".obsidian/plugins/supermemo-concept-display/vault-concept-storage.sm-dl048.cjs",
+      "bytes": 8018,
+      "sha256": "0d50f4522a5f3255297080edb8507a12764392c01497fba57cb89058b84af2d8"
+    },
+    {
+      "path": ".obsidian/plugins/supermemo-concept-display/vault-concept-storage.sm-dl049.cjs",
+      "bytes": 8092,
+      "sha256": "1fe2c474a4364ef6d31e0c0e0a75f63b291b9c2030479150afd7d4af2c6c6995"
+    },
+    {
       "path": ".obsidian/plugins/supermemo-concept-display/vault-concept-ui.json",
       "bytes": 673,
       "sha256": "69645ae5043ee4cace88848d82af8548f2d57d1105aaf89e462f773b072debb1"
     },
     {
       "path": ".obsidian/plugins/supermemo-concept-display/versions.json",
-      "bytes": 257,
-      "sha256": "b18aaa8f1b43b986a45e85a718ae135374337e307b4342e42a9e57e276de38a6"
+      "bytes": 475,
+      "sha256": "f357b742700263d8a47a14d3f09d2282db23291a17af84b0482b8259382707a8"
     },
     {
       "path": ".obsidian/plugins/supermemo-plan/data.json",
@@ -21190,23 +21255,23 @@
     },
     {
       "path": ".obsidian/plugins/temporal-framework/main.js",
-      "bytes": 379005,
-      "sha256": "a6590f3e645224e8ce00c3d66e2cbd5d75209c75cdffba93d7a1aa3daf72406b"
+      "bytes": 433888,
+      "sha256": "d9e24f49c5555e5f8b3897f85b1f28d507851f120def4c34a89377308837e233"
     },
     {
       "path": ".obsidian/plugins/temporal-framework/manifest.json",
-      "bytes": 272,
-      "sha256": "f63c45edd2a186c2b364725d7c8a6cd8d779eeaf62cd6845e88db9da1c284af6"
+      "bytes": 275,
+      "sha256": "3f9db6ee3a534f88163cf8c21ba5eb5420428df01a00ccbeb7067420396746b6"
     },
     {
       "path": ".obsidian/plugins/temporal-framework/styles.css",
-      "bytes": 66240,
-      "sha256": "119f739b3f296132ff0f0be961ec8c919a2a700df07bdb6bdc0ffbc113b3e875"
+      "bytes": 74499,
+      "sha256": "47de0592639cd12485a43914efb4352aba10d38c485498b411e78635dffbc85e"
     },
     {
       "path": ".obsidian/plugins/temporal-framework/versions.json",
-      "bytes": 152,
-      "sha256": "4687fabd1f9594a13bce42da7dacb56236687808fadf9fda05c404cbe261cdb4"
+      "bytes": 278,
+      "sha256": "a56bc55ceee36a37aafb71838d4f3d39c640aefb4d9e0ecb21b938af377b84a2"
     },
     {
       "path": ".obsidian/plugins/timeline-planner/data.json",
@@ -21360,18 +21425,18 @@
     },
     {
       "path": ".obsidian/plugins/zeigarnik-closure/main.js",
-      "bytes": 20144,
-      "sha256": "dd67d04ca32093fa6f9004a48601e2aad9245a83fea0064043e1bfaa4f33a5f8"
+      "bytes": 49512,
+      "sha256": "8f0f1dd01a6a5fe9313e2cc75cd946119c29efd07dfa17f27789d20580b6e470"
     },
     {
       "path": ".obsidian/plugins/zeigarnik-closure/manifest.json",
-      "bytes": 277,
-      "sha256": "f07a4030d2ec9ff27905df4b09f482e4675d1ed2eb0ff8909cc8933d96d6ca74"
+      "bytes": 274,
+      "sha256": "dbe41d118a2dbc62ab0329a3fb06e2c4eea699eea42777b90f7b63a38e5bd908"
     },
     {
       "path": ".obsidian/plugins/zeigarnik-closure/styles.css",
-      "bytes": 6161,
-      "sha256": "554510b57b3fcd6ad7abf7daf670f4beb73e37e6b52968dc7b202b8876368878"
+      "bytes": 11717,
+      "sha256": "258c12dd9f96c8ba0047f7288ddbd7fe07f03aa4f2b876640ca525d03e92dedb"
     },
     {
       "path": ".obsidian/templates.json",
@@ -22342,7 +22407,7 @@
     "Templates",
     "tools"
   ],
-  "captured_at": "2026-11-26T15:32:43.551000+08:00",
+  "captured_at": "2026-11-30T00:16:31.822479+08:00",
   "source": "D:\\han\\最新的\\大千-协作实验版-20261005\\大千-协作实验版",
   "stable": true
 }
